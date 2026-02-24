@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  .section-tag {
+    @apply flex items-center justify-center gap-3 text-gold text-xs font-bold tracking-[2px] uppercase mb-4;
+  }
+  .section-tag::before,
+  .section-tag::after {
+    content: '';
+    @apply block w-8 h-0.5 bg-gold rounded;
+  }
+  .nav-active-link {
+    position: relative;
+    color: white;
+  }
+  .nav-active-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #f0a832;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-outfit { font-family: 'Outfit', sans-serif; }
+  .font-dm { font-family: 'DM Sans', sans-serif; }
+}
+
+/* Bounce animation for scroll indicator */
+@keyframes bounce-custom {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+.animate-bounce-custom {
+  animation: bounce-custom 2s infinite;
+}
+
+/* Card hover underline animation */
+.value-card-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.value-card:hover .value-card-bar {
+  transform: scaleX(1);
+}
